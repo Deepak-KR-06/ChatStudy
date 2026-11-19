@@ -1,4 +1,6 @@
-# Ex. No:1b 			Study of Client Server Chat Applications
+# Ex. No:1b  Study of Client Server Chat Applications
+## Deceloped By: Deepak K R
+## Reg No: 212225040057
 
 ## Aim: 
 To perform a study on Client Server Chat Applications
@@ -72,6 +74,52 @@ User authentication mechanisms are essential to ensure secure and authorized acc
 Client-server chat applications are versatile tools that facilitate real-time communication between users over a network. They incorporate various components, including server-side and client-side elements, and must consider factors such as security, scalability, and concurrency. As technology continues to advance, client-server chat applications remain integral for collaborative communication in various domains.
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
+
+## Program: 
+### server.py
+```py
+import socket
+
+server = socket.socket()
+host = "localhost"
+port = 8081
+
+server.bind((host, port))
+server.listen(1)
+print("Server waiting on port", port)
+
+conn, addr = server.accept()
+print("Connected by", addr)
+
+while True:
+    msg = input(">> ")
+    conn.send(msg.encode())
+
+    reply = conn.recv(1024).decode()
+    print("Client:", reply)
+```
+### client.py
+```
+import socket
+
+client = socket.socket()
+host = "localhost"
+port = 8081
+
+client.connect((host, port))
+print("Connected to server")
+
+while True:
+    msg = client.recv(1024).decode()
+    print("Server:", msg)
+
+    reply = input(">> ")
+    client.send(reply.encode())
+```
+
+## Output:
+
+<img width="1917" height="1025" alt="Screenshot 2026-11-19 140131" src="https://github.com/user-attachments/assets/95bba8d2-d9ee-4223-9acc-e42eff535f5c" />
 
 
 ## Result:
