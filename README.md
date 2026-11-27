@@ -99,7 +99,7 @@ while True:
     print("Client:", reply)
 ```
 ### client.py
-```
+```py
 import socket
 
 client = socket.socket()
