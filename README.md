@@ -93,6 +93,8 @@ print("Connected by", addr)
 
 while True:
     msg = input(">> ")
+    if msg.lower() == "exit":
+        break
     conn.send(msg.encode())
 
     reply = conn.recv(1024).decode()
@@ -114,6 +116,8 @@ while True:
     print("Server:", msg)
 
     reply = input(">> ")
+    if reply.lower() == "exit":
+        break
     client.send(reply.encode())
 ```
 
